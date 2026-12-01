@@ -32,11 +32,9 @@ public class ProductController : Controller
     }
     #endregion
 
-    #region [- Edit() -]
-
-    #region [- Post() -]
+    #region [- Put() -]
     [HttpPost]
-    public async Task<IActionResult> Edit([FromBody]PutProductDto updateProductDto)
+    public async Task<IActionResult> Put([FromBody]PutProductDto updateProductDto)
     {
         if (ModelState.IsValid)
         {
@@ -49,8 +47,6 @@ public class ProductController : Controller
 
         }
     }
-    #endregion
-
     #endregion
 
     #region [- Delete() -]
@@ -80,11 +76,9 @@ public class ProductController : Controller
 
     #endregion
 
-    #region [- Create() -]
-
     #region [- Post() -]
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody]PostProductDto postProductDto)
+    public async Task<IActionResult> Post([FromBody]PostProductDto postProductDto)
     {
         if (ModelState.IsValid)
         {
@@ -97,10 +91,9 @@ public class ProductController : Controller
         }
     }
     #endregion
-    #endregion
 
-    #region [- Index() -]
-    public async Task<IActionResult> Index()
+    #region [- Get() -]
+    public async Task<IActionResult> Get()
     {
         var result = await _productApplicationService.GetAllProducts();
         return Json(result);
@@ -108,12 +101,5 @@ public class ProductController : Controller
     }
     #endregion
 
-    //#region [- GetAll() -]
-    //[HttpGet]
-    //public async Task<IActionResult> GetAll()
-    //{
-    //    var result = await _productApplicationService.GetAllProducts();
-    //    return Json(result);
-    //} 
-    //#endregion
+    
 }

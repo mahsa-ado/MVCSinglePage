@@ -41,7 +41,7 @@ loadProducts();
 
 async function loadProducts() {
     try {
-        const response = await fetch('/Product/Index');
+        const response = await fetch('/Product/Get');
         if (!response.ok) throw new Error('Could not load products');
         products = await response.json();
         showProducts();
@@ -133,7 +133,7 @@ async function saveProduct(event) {
     };
 
     try {
-        const response = await fetch(isEditing ? '/Product/Edit' : '/Product/Create', {
+        const response = await fetch(isEditing ? '/Product/Put' : '/Product/Post', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(product)
@@ -206,4 +206,7 @@ function resetForm() {
 
 function showMessage(message) {
     resultMessage.textContent = message;
+    setTimeout(() => {
+        resultMessage.textContent = "";
+    }, 4000);
 }

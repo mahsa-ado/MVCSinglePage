@@ -50,7 +50,7 @@ loadPeople();
 // گرفتن فهرست افراد از سرور
 async function loadPeople() {
     try {
-        const response = await fetch('/Person/Index');
+        const response = await fetch('/Person/Get');
         if (!response.ok) throw new Error('Could not load people');
         people = await response.json();
         showPeople();
@@ -215,9 +215,9 @@ async function savePerson(event) {
     let url = '';
 
     if (isEditing) {
-        url = '/Person/Edit';
+        url = '/Person/Put';
     } else {
-        url = '/Person/Create';
+        url = '/Person/Post';
     }
 
     const person = {
@@ -259,7 +259,7 @@ async function savePerson(event) {
 async function showDetails() {
     try {
         if (!selectedPersonId) return;
-        const response = await fetch(`/Person/GetPersonDetails?id=${encodeURIComponent(selectedPersonId)}`);
+        const response = await fetch(`/Person/GetDetails?id=${encodeURIComponent(selectedPersonId)}`);
         if (!response.ok) throw new Error('Could not load person details');
         const person = await response.json();
         detailName.textContent = person.firstName + ' ' + person.lastName;
@@ -313,4 +313,7 @@ function resetForm() {
 // نمایش پیام کوتاه
 function showMessage(message) {
     resultMessage.textContent = message;
+    setTimeout(() => {
+        resultMessage.textContent = "";
+    }, 4000);
 }

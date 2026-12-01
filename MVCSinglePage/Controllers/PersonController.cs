@@ -19,9 +19,9 @@ public class PersonController : Controller
     }
     #endregion
 
-    #region [- GetPersonDetails() -]
+    #region [- GetDetails() -]
     [HttpGet]
-    public async Task<IActionResult> GetPersonDetails([FromQuery] GetPersonByIdDto getPersonByIdDto)
+    public async Task<IActionResult> GetDetails([FromQuery] GetPersonByIdDto getPersonByIdDto)
     {
         var result = await _personApplicationService.GetPersonDetail(getPersonByIdDto);
         if (result == null)
@@ -35,12 +35,9 @@ public class PersonController : Controller
     }
     #endregion
 
-    #region [- Edit() -]
-
-    #region [- Post() -]
+    #region [- Put() -]
     [HttpPost]
-    //[ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit([FromBody] PutPersonDto putPersonDto)
+    public async Task<IActionResult> Put([FromBody] PutPersonDto putPersonDto)
     {
         if (ModelState.IsValid)
         {
@@ -53,10 +50,8 @@ public class PersonController : Controller
         }
     }
     #endregion
-    #endregion
-
+    
     #region [- Delete() -]
-    #region [- Post() -]
     [HttpPost]
     public async Task<IActionResult> Delete([FromBody]DeletePersonDto deletePersonDto)
     {
@@ -77,20 +72,18 @@ public class PersonController : Controller
         }
     }
     #endregion
-    #endregion
 
-    #region [- Index() -]
-    public async Task<IActionResult> Index()
+    #region [- Get() -]
+    public async Task<IActionResult> Get()
     {
         var result = await _personApplicationService.GetAllPerson();
         return Json(result);
     }
     #endregion
 
-    #region [- create() -]
     #region [- Post() -]
     [HttpPost]
-    public async Task<IActionResult> create([FromBody] PostPersonDto postPersonDto)
+    public async Task<IActionResult> Post([FromBody] PostPersonDto postPersonDto)
 
     {
         if (ModelState.IsValid)
@@ -104,20 +97,7 @@ public class PersonController : Controller
         }
 
     }
-
-
-
     #endregion
 
-    #endregion
-
-    //#region [- GetAll() -]
-    //[HttpGet]
-    //public async Task<IActionResult> GetAll()
-    //{
-    //    var result = await _personApplicationService.GetAllPerson();
-    //    return Json(result);
-    //}
-
-    //#endregion
+    
 }
